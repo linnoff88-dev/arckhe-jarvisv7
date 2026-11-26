@@ -12,18 +12,18 @@ for (const [bin, args] of [
 ] as const) {
   const r = spawnSync(bin, [...args], { encoding: "utf8", timeout: 10000 });
   console.log(
-    `${bin}: ${r.status === 0 ? "disponível" : "opcional, não encontrado"}`,
+    `${bin}: ${r.status === 0 ? "disponível" : "opcional, nêo encontrado"}`,
   );
 }
 console.log(
-  `Interface compilada: ${existsSync("dist/web/index.html") ? "sim" : "não — execute npm run build"}`,
+  `Interface compilada: ${existsSync("dist/web/index.html") ? "sim" : "nêo — execute npm run build"}`,
 );
 console.log(`Dados: ${resolve(process.env.JARVIS_DATA_DIR ?? "data")}`);
 try {
   accessSync(".", constants.W_OK);
-  console.log("Escrita na instalação: OK");
+  console.log("Escrita na instalaçêo: OK");
 } catch {
-  console.log("Escrita na instalação: indisponível");
+  console.log("Escrita na instalaçêo: indisponível");
   process.exitCode = 1;
 }
 if (major !== 24) process.exitCode = 1;

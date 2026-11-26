@@ -7,12 +7,12 @@ function git(args: string[], capture = false) {
     encoding: "utf8",
     stdio: capture ? "pipe" : "inherit",
   });
-  if (r.status !== 0) throw new Error("Git não concluiu: " + args[0]);
+  if (r.status !== 0) throw new Error("Git nêo concluiu: " + args[0]);
   return r.stdout?.trim() ?? "";
 }
 if (!tag || !process.argv.includes("--stopped"))
   throw new Error(
-    "Pare o servidor. Uso: npm run update -- v0.1.1 --stopped. A versão deve existir como tag no origin escolhido por você.",
+    "Pare o servidor. Uso: npm run update -- v0.1.1 --stopped. A versêo deve existir como tag no origin escolhido por você.",
   );
 if (git(["status", "--porcelain"], true))
   throw new Error(
@@ -25,7 +25,7 @@ const backup = spawnSync(
   { stdio: "inherit" },
 );
 if (backup.status !== 0)
-  throw new Error("Backup não concluído. Atualização interrompida.");
+  throw new Error("Backup nêo concluído. Atualizaçêo interrompida.");
 git(["fetch", "origin", "tag", tag]);
 git(["switch", "--detach", tag]);
 for (const args of [["ci"], ["run", "preflight"]]) {
@@ -34,11 +34,11 @@ for (const args of [["ci"], ["run", "preflight"]]) {
   });
   if (r.status !== 0) {
     console.error(
-      `Verificação falhou. Servidor continua parado. Para voltar: git switch --detach ${before}, npm ci e npm run build. A pasta de dados foi preservada.`,
+      `Verificaçêo falhou. Servidor continua parado. Para voltar: git switch --detach ${before}, npm ci e npm run build. A pasta de dados foi preservada.`,
     );
     process.exit(1);
   }
 }
 console.log(
-  `Atualizado para ${tag}. Execute npm start. Revisão anterior: ${before}. Não substitua seu banco por uma versão antiga; use o backup quando a versão de schema exigir.`,
+  `Atualizado para ${tag}. Execute npm start. Revisêo anterior: ${before}. Nêo substitua seu banco por uma versêo antiga; use o backup quando a versêo de schema exigir.`,
 );

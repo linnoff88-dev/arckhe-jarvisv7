@@ -61,7 +61,7 @@ export function runProcess(
     };
     const abort = () => {
       kill();
-      finish(new Error("Operação interrompida."));
+      finish(new Error("Operaçêo interrompida."));
     };
     const timer = setTimeout(() => {
       kill();
@@ -89,7 +89,7 @@ export function runProcess(
     proc.on("error", () =>
       finish(
         new Error(
-          `${command} não foi encontrado ou não pôde iniciar. Instale o runtime e execute doctor.`,
+          `${command} nêo foi encontrado ou nêo pôde iniciar. Instale o runtime e execute doctor.`,
         ),
       ),
     );
@@ -99,7 +99,7 @@ export function runProcess(
       else
         finish(
           new Error(
-            `${command} encerrou com erro (${code}). Verifique autenticação, versão e limite da conta.`,
+            `${command} encerrou com erro (${code}). Verifique autenticaçêo, versêo e limite da conta.`,
           ),
         );
     });

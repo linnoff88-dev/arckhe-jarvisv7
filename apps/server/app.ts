@@ -92,7 +92,7 @@ export async function buildApp(
     if (!["localhost", "127.0.0.1", "[::1]"].includes(host))
       return reply
         .code(403)
-        .send({ error: "Esta instalação aceita apenas acesso local." });
+        .send({ error: "Esta instalaçêo aceita apenas acesso local." });
     const origin = req.headers.origin;
     if (origin) {
       try {
@@ -104,7 +104,7 @@ export async function buildApp(
           ) ||
           u.protocol !== "http:"
         )
-          return reply.code(403).send({ error: "Origem não permitida." });
+          return reply.code(403).send({ error: "Origem nêo permitida." });
       } catch {
         return reply.code(403).send({ error: "Origem inválida." });
       }
@@ -117,7 +117,7 @@ export async function buildApp(
       )
         return reply
           .code(403)
-          .send({ error: "Solicitação sem proteção local." });
+          .send({ error: "Solicitaçêo sem proteçêo local." });
     }
   });
   app.addHook("onSend", async (req, reply, payload) => {
@@ -147,7 +147,7 @@ export async function buildApp(
     return reply.code(status).send({
       error:
         error.message?.slice(0, 350) ??
-        "Não foi possível concluir. Tente novamente.",
+        "Nêo foi possível concluir. Tente novamente.",
     });
   });
   app.get("/api/health", () => ({
@@ -190,11 +190,11 @@ export async function buildApp(
       });
     else if (provider === "codex")
       store.saveSettings({ brain: "local", model: "" });
-    else throw new Error("Conexão desconhecida.");
+    else throw new Error("Conexêo desconhecida.");
     return {
       ok: true,
       detail:
-        "Preferência local alterada. Sessões dos CLIs e credenciais de ambiente não são removidas.",
+        "Preferência local alterada. Sessões dos CLIs e credenciais de ambiente nêo sêo removidas.",
     };
   });
   app.get("/api/models", (req) =>
@@ -244,7 +244,7 @@ export async function buildApp(
     } else throw new Error("Use arquivos Markdown, TXT ou PDF textual.");
     if (!content.trim())
       throw new Error(
-        "Arquivo sem texto. PDFs digitalizados precisam de OCR antes da importação.",
+        "Arquivo sem texto. PDFs digitalizados precisam de OCR antes da importaçêo.",
       );
     const b = noteSchema.parse({
       title: basename(f.filename, ext),
@@ -263,11 +263,11 @@ export async function buildApp(
     for (const [title, content] of [
       [
         "Bem-vindo ao Jarvis v7",
-        "Esta é uma nota de exemplo. O Jarvis v7 organiza conhecimento e memórias e permite escolher seu cérebro. A busca local não usa um LLM.",
+        "Esta é uma nota de exemplo. O Jarvis v7 organiza conhecimento e memórias e permite escolher seu cérebro. A busca local nêo usa um LLM.",
       ],
       [
         "Projeto Aurora — exemplo fictício",
-        "O Projeto Aurora é um exemplo fictício de curso de fotografia. A proposta inclui três aulas: iluminação, enquadramento e edição. O lançamento de demonstração está previsto para outubro.",
+        "O Projeto Aurora é um exemplo fictício de curso de fotografia. A proposta inclui três aulas: iluminaçêo, enquadramento e ediçêo. O lançamento de demonstraçêo está previsto para outubro.",
       ],
       [
         "Identidade visual — exemplo fictício",
@@ -275,7 +275,7 @@ export async function buildApp(
       ],
       [
         "Minha rotina — exemplo fictício",
-        "Uma sessão de foco de exemplo dura 25 minutos, seguida de uma pausa de 5 minutos. O Jarvis registra apenas tempo e distrações indicadas manualmente nesta versão.",
+        "Uma sessêo de foco de exemplo dura 25 minutos, seguida de uma pausa de 5 minutos. O Jarvis registra apenas tempo e distrações indicadas manualmente nesta versêo.",
       ],
     ])
       store.putNote(title, content, "note", "exemplo fictício");
@@ -351,7 +351,7 @@ export async function buildApp(
     const c = store.db
       .prepare("SELECT * FROM conversations WHERE id=?")
       .get(cid) as any;
-    if (!c) throw new Error("Conversa não encontrada.");
+    if (!c) throw new Error("Conversa nêo encontrada.");
     if (
       store.db
         .prepare(
@@ -416,7 +416,7 @@ export async function buildApp(
           answer =
             reflex.next === "wait"
               ? "Aguardando o fim do pedido de voz."
-              : "Entrada de voz não dirigida ao assistente; nenhuma ação executada.";
+              : "Entrada de voz nêo dirigida ao assistente; nenhuma açêo executada.";
         } else if (capture) {
           const n = store.putNote(
             capture[1].slice(0, 80),
@@ -474,7 +474,7 @@ export async function buildApp(
   app.get("/api/runs", () => store.runs());
   app.get("/api/runs/:id", (req) => {
     const r = store.run((req.params as any).id);
-    if (!r) throw new Error("Trabalho não encontrado.");
+    if (!r) throw new Error("Trabalho nêo encontrado.");
     return r;
   });
   app.get("/api/runs/:id/events", (req) =>
@@ -486,7 +486,7 @@ export async function buildApp(
   app.post("/api/runs/:id/cancel", (req) => {
     const rid = (req.params as any).id,
       r = store.run(rid);
-    if (!r) throw new Error("Trabalho não encontrado.");
+    if (!r) throw new Error("Trabalho nêo encontrado.");
     if (["succeeded", "failed", "cancelled"].includes(r.state))
       return { ok: true };
     if (r.kind === "chat") {
@@ -496,7 +496,7 @@ export async function buildApp(
       store.updateRun(rid, { state: "cancelled" });
     } else {
       throw new Error(
-        "A Kie pode continuar gerando e cobrando. Cancelamento remoto não está disponível neste adaptador.",
+        "A Kie pode continuar gerando e cobrando. Cancelamento remoto nêo está disponível neste adaptador.",
       );
     }
     return { ok: true };
@@ -506,7 +506,7 @@ export async function buildApp(
       r = store.run(rid);
     if (!r || r.kind === "chat" || !r.remote_id)
       throw new Error(
-        "Sem ID remoto para consultar. Confira o histórico do provedor; não reenviaremos o pedido.",
+        "Sem ID remoto para consultar. Confira o histórico do provedor; nêo reenviaremos o pedido.",
       );
     store.updateRun(rid, { state: "submitted", error: null });
     void media.tick();
@@ -560,7 +560,7 @@ export async function buildApp(
     const a = store.db
       .prepare("SELECT * FROM assets WHERE id=?")
       .get((req.params as any).id) as any;
-    if (!a) return reply.code(404).send({ error: "Arquivo não encontrado." });
+    if (!a) return reply.code(404).send({ error: "Arquivo nêo encontrado." });
     reply.type(a.mime);
     if ((req.query as any).download)
       reply.header(
@@ -624,14 +624,14 @@ export async function buildApp(
           )
       )
         continue;
-      store.putNote(n.title, n.content, n.kind, "importação de backup");
+      store.putNote(n.title, n.content, n.kind, "importaçêo de backup");
       count++;
     }
     return {
       ok: true,
       count,
       detail:
-        "Notas e memórias importadas sem sobrescrever. Configurações, conversas e credenciais não são importadas por este fluxo.",
+        "Notas e memórias importadas sem sobrescrever. Configurações, conversas e credenciais nêo sêo importadas por este fluxo.",
     };
   });
   app.post("/api/backup", async () => {
@@ -660,7 +660,7 @@ export async function buildApp(
         current: VERSION,
         configured: false,
         message:
-          "Repositório de releases ainda não configurado. Atualização manual documentada.",
+          "Repositório de releases ainda nêo configurado. Atualizaçêo manual documentada.",
       };
     const res = await fetch(
       `https://api.github.com/repos/${repo}/releases${store.settings().releaseChannel === "stable" ? "/latest" : ""}`,
@@ -671,7 +671,7 @@ export async function buildApp(
     );
     if (!res.ok)
       throw new Error(
-        "Não foi possível consultar releases. A versão instalada foi preservada.",
+        "Nêo foi possível consultar releases. A versêo instalada foi preservada.",
       );
     const data: any = await res.json();
     const release = Array.isArray(data)
@@ -714,7 +714,7 @@ export async function buildApp(
     });
     app.setNotFoundHandler((req, reply) =>
       req.url.startsWith("/api/")
-        ? reply.code(404).send({ error: "Rota não encontrada." })
+        ? reply.code(404).send({ error: "Rota nêo encontrada." })
         : reply.type("text/html").send(readFileSync(join(web, "index.html"))),
     );
   } else

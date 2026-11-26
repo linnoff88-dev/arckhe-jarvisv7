@@ -51,7 +51,7 @@ export function download(
       return reject(new Error("URL de mídia inválida."));
     const literal = u.hostname.replace(/^\[|\]$/g, "");
     if (isIP(literal) && !publicAddress(literal))
-      return reject(new Error("Destino de download não permitido."));
+      return reject(new Error("Destino de download nêo permitido."));
     const req = request(
       u,
       {
@@ -63,7 +63,7 @@ export function download(
               !addresses.length ||
               addresses.some((a) => !publicAddress(a.address))
             )
-              return cb(new Error("Destino de download não permitido."));
+              return cb(new Error("Destino de download nêo permitido."));
             if (options?.all) cb(null, addresses);
             else cb(null, addresses[0].address, addresses[0].family);
           });
@@ -127,7 +127,7 @@ export function detectMedia(b: Buffer) {
     return { ext: "webp", mime: "image/webp" };
   if (b.toString("ascii", 4, 8) === "ftyp")
     return { ext: "mp4", mime: "video/mp4" };
-  throw new Error("Formato de arquivo não reconhecido.");
+  throw new Error("Formato de arquivo nêo reconhecido.");
 }
 export class MediaWorker {
   private timer?: ReturnType<typeof setInterval>;
@@ -207,7 +207,7 @@ export class MediaWorker {
     const data: any = await res.json();
     if (data.code !== 200)
       throw new Error(
-        "Kie não confirmou a operação. Verifique saldo, modelo e parâmetros.",
+        "Kie nêo confirmou a operaçêo. Verifique saldo, modelo e parâmetros.",
       );
     return data.data;
   }
@@ -217,7 +217,7 @@ export class MediaWorker {
         this.store.updateRun(r.id, {
           state: "unknown",
           error:
-            "Submissão sem confirmação após reinício. Confira o histórico na Kie antes de criar outro pedido.",
+            "Submissêo sem confirmaçêo após reinício. Confira o histórico na Kie antes de criar outro pedido.",
         });
         return;
       }
@@ -239,7 +239,7 @@ export class MediaWorker {
           input,
         });
         if (!remote?.taskId)
-          throw new Error("Submissão sem identificador remoto.");
+          throw new Error("Submissêo sem identificador remoto.");
         this.store.updateRun(r.id, {
           state: "submitted",
           remote_id: remote.taskId,
@@ -256,7 +256,7 @@ export class MediaWorker {
       if (data.state === "fail") {
         this.store.updateRun(r.id, {
           state: "failed",
-          error: "A geração falhou na Kie. Consulte o histórico do provedor.",
+          error: "A geraçêo falhou na Kie. Consulte o histórico do provedor.",
         });
         return;
       }
@@ -289,7 +289,7 @@ export class MediaWorker {
         );
         const type = detectMedia(buffer);
         if (!type.mime.startsWith(r.kind === "image" ? "image/" : "video/"))
-          throw new Error("O tipo de arquivo não corresponde ao pedido.");
+          throw new Error("O tipo de arquivo nêo corresponde ao pedido.");
         const filename = assetId + "." + type.ext;
         writeFileSync(join(this.store.dir, "assets", filename), buffer, {
           mode: 0o600,
@@ -320,7 +320,7 @@ export class MediaWorker {
         this.store.updateRun(r.id, {
           state: "unknown",
           error:
-            "Não foi possível confirmar a submissão. Confira a Kie antes de repetir; o pedido pode ter sido cobrado.",
+            "Nêo foi possível confirmar a submissêo. Confira a Kie antes de repetir; o pedido pode ter sido cobrado.",
         });
       else
         this.store.updateRun(r.id, {

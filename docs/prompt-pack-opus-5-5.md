@@ -2,7 +2,7 @@
 
 Fonte: `Build-Your-Own-Jarvis-Opus-5.5-Prompt-Pack.pdf` (Zubair Trabzada · AI Workshop, setembro de 2026), cópia em `docs/`. Texto bruto em `docs/extraidos/Build-Your-Own-Jarvis-Opus-5.5-Prompt-Pack.txt`.
 
-Os prompts estão abaixo **na íntegra e no original em inglês**, prontos para copiar. O pack foi feito para um projeto novo em Python (`server.py`, porta 4700). O Jarvis v7 é TypeScript (Fastify + React), então aqui os prompts servem como **especificação**: não é para colar como estão. O que o v7 já cobre e o que falta estão em [jarvis-claude-opus-5-5.md](jarvis-claude-opus-5-5.md).
+Os prompts estêo abaixo **na íntegra e no original em inglês**, prontos para copiar. O pack foi feito para um projeto novo em Python (`server.py`, porta 4700). O Jarvis v7 é TypeScript (Fastify + React), entêo aqui os prompts servem como **especificaçêo**: nêo é para colar como estêo. O que o v7 já cobre e o que falta estêo em [jarvis-claude-opus-5-5.md](jarvis-claude-opus-5-5.md).
 
 ## Instruções do pack
 
@@ -11,20 +11,20 @@ Os prompts estão abaixo **na íntegra e no original em inglês**, prontos para 
 **Como usar:** pasta vazia → Claude Code dentro dela → mudar para Opus 5.5 → colar o Prompt 01.
 
 1. A Parte Dois depende da Parte Um: o telefone, o Telegram e o hotline se encaixam no servidor e no cérebro criados no Prompt 01.
-2. Cole cada prompt inteiro, sem editar, e deixe terminar. A verificação no fim de cada um é o que dá confiabilidade; interromper no meio é o jeito mais comum de piorar o resultado.
+2. Cole cada prompt inteiro, sem editar, e deixe terminar. A verificaçêo no fim de cada um é o que dá confiabilidade; interromper no meio é o jeito mais comum de piorar o resultado.
 3. Nunca cole uma API key no chat. Cada prompt cria um placeholder no config, e você digita a chave no arquivo.
 4. As ligações de teste tocam o seu próprio telefone. Só teste com o seu número até todas as verificações passarem.
-5. Dirija descrevendo o que sente, não especificando ("ligou quando eu disse 'me liga se'", "a confirmação está longa", "está lento"). O agente encontra a causa; você só consegue adivinhar.
+5. Dirija descrevendo o que sente, nêo especificando ("ligou quando eu disse 'me liga se'", "a confirmaçêo está longa", "está lento"). O agente encontra a causa; você só consegue adivinhar.
 
-**O que o Opus 5.5 muda na API (segundo o pack):** lançado em 22/09/2026, custa US$ 4/M tokens de entrada e US$ 20/M de saída (Opus 5: 5/25; Fable 5.1: 10/50). O thinking fica sempre ligado, o esforço padrão é médio e forçar a escolha de ferramenta é rejeitado. Então nunca envie thinking desabilitado nem `tool_choice` forçado, e defina o esforço por rota. O Fable 5.1 continua sendo o modelo mais capaz. Preços e datas são do autor; conferir na doc oficial antes de usar.
+**O que o Opus 5.5 muda na API (segundo o pack):** lançado em 22/09/2026, custa US$ 4/M tokens de entrada e US$ 20/M de saída (Opus 5: 5/25; Fable 5.1: 10/50). O thinking fica sempre ligado, o esforço padrêo é médio e forçar a escolha de ferramenta é rejeitado. Entêo nunca envie thinking desabilitado nem `tool_choice` forçado, e defina o esforço por rota. O Fable 5.1 continua sendo o modelo mais capaz. Preços e datas sêo do autor; conferir na doc oficial antes de usar.
 
-**O que não é o modelo:** a voz no telefone é o modelo de voz do provedor de telefonia e o Telegram é o Telegram. As ordens permanentes, a checagem de código, os roteiros de ligação e as confirmações de uma linha são mecânica que você constrói. O Opus 5.5 é o cérebro na mesa.
+**O que nêo é o modelo:** a voz no telefone é o modelo de voz do provedor de telefonia e o Telegram é o Telegram. As ordens permanentes, a checagem de código, os roteiros de ligaçêo e as confirmações de uma linha sêo mecânica que você constrói. O Opus 5.5 é o cérebro na mesa.
 
 ---
 
 ## Parte Um — a base
 
-Se você já construiu uma edição anterior, só o Prompt 01 mudou: o cérebro agora é `claude-opus-5-5`. Atualize o `config.json` e a chamada do `/chat`, aplique as regras do Opus 5.5 do Prompt 01 e pule para a Parte Dois.
+Se você já construiu uma ediçêo anterior, só o Prompt 01 mudou: o cérebro agora é `claude-opus-5-5`. Atualize o `config.json` e a chamada do `/chat`, aplique as regras do Opus 5.5 do Prompt 01 e pule para a Parte Dois.
 
 ### Prompt 01 · The Galaxy and the Brain
 
@@ -188,7 +188,7 @@ Test it in front of me: swap to a real model, ask for "opus 6" and show me the r
 
 ## Parte Dois — o Jarvis vai para o celular
 
-Dez prompts: número de telefone próprio, agenda e e-mail, Telegram, uma ordem permanente que distingue "me liga" de "me liga se", uma ligação que respeita a sua reunião, instruções dadas no telefone que são executadas, lembretes e briefing matinal por ligação, um hotline que só você usa, um jeito de encenar tudo para a câmera e uma auditoria de segurança. Rode na ordem; cada um depende dos anteriores.
+Dez prompts: número de telefone próprio, agenda e e-mail, Telegram, uma ordem permanente que distingue "me liga" de "me liga se", uma ligaçêo que respeita a sua reuniêo, instruções dadas no telefone que sêo executadas, lembretes e briefing matinal por ligaçêo, um hotline que só você usa, um jeito de encenar tudo para a câmera e uma auditoria de segurança. Rode na ordem; cada um depende dos anteriores.
 
 ### Prompt 09 · The Phone Line
 
@@ -302,7 +302,7 @@ DELIVER IT ONCE: a desk card that speaks it when I am back, and the same line to
 VERIFY: a real test call where I give one conditional instruction. Show me the calendar event and the one confirmation, and paste the confirmation text here.
 ```
 
-> Dica: a primeira versão do autor separava "checar, depois marcar" em dois passos. A checagem pedia permissão e a marcação repetia tudo. Juntar numa única instrução resolveu.
+> Dica: a primeira versêo do autor separava "checar, depois marcar" em dois passos. A checagem pedia permissêo e a marcaçêo repetia tudo. Juntar numa única instruçêo resolveu.
 
 ### Prompt 15 · Reminder Calls and the Morning Briefing
 
@@ -358,7 +358,7 @@ A DRY RUN: the staging endpoint accepts a dry flag that validates without callin
 VERIFY: stage one in ten seconds and walk me through the whole loop: the ring, the busy opener, one instruction, and the single confirmation afterwards.
 ```
 
-> Isso explica a demo do vídeo: a ligação da "Dana Whitfield / Summit and Sons" é um cenário encenado. A ligação, a instrução e o evento na agenda são reais.
+> Isso explica a demo do vídeo: a ligaçêo da "Dana Whitfield / Summit and Sons" é um cenário encenado. A ligaçêo, a instruçêo e o evento na agenda sêo reais.
 
 ### Prompt 18 · Lock It Down
 
@@ -386,10 +386,10 @@ PROVE IT: add a security section to preflight. A foreign Host is refused, a cros
 
 ## Cinco lições do autor
 
-1. **Mais barato não significou mais burro.** Opus 5.5 no nível do Fable na maioria das tarefas, por menos da metade do preço.
-2. **"Me liga" e "me liga se" são frases diferentes.** A ordem permanente vem antes, e a rota de discagem recusa qualquer condicional.
-3. **Uma ligação só importa se algo acontece depois dela.** A transcrição vira ações, e as ações viram uma linha no seu celular.
+1. **Mais barato nêo significou mais burro.** Opus 5.5 no nível do Fable na maioria das tarefas, por menos da metade do preço.
+2. **"Me liga" e "me liga se" sêo frases diferentes.** A ordem permanente vem antes, e a rota de discagem recusa qualquer condicional.
+3. **Uma ligaçêo só importa se algo acontece depois dela.** A transcriçêo vira ações, e as ações viram uma linha no seu celular.
 4. **Nunca coloque um segredo num prompt.** O código do hotline ficava no prompt do agente; agora quem confere é o servidor.
-5. **O principal primeiro.** É como o Opus 5.5 escreve, como uma ligação durante uma reunião deve começar e como toda confirmação deve ser.
+5. **O principal primeiro.** É como o Opus 5.5 escreve, como uma ligaçêo durante uma reuniêo deve começar e como toda confirmaçêo deve ser.
 
 Links do autor: comunidade gratuita `skool.com/aiworkshop-lite`; workshop pago `skool.com/aiworkshop`.

@@ -35,7 +35,7 @@ export class FocusService {
   start(minutes: number) {
     const c = this.current();
     if (c && ["running", "paused"].includes(c.state))
-      throw new Error("Encerre a sessão atual antes de começar outra.");
+      throw new Error("Encerre a sessêo atual antes de começar outra.");
     const fid = id();
     this.store.db
       .prepare("INSERT INTO focus VALUES (?,?,?,?,?,?,?)")
@@ -45,7 +45,7 @@ export class FocusService {
   action(action: "pause" | "resume" | "stop" | "drift" | "extend") {
     const c = this.current();
     if (!c || !["running", "paused"].includes(c.state))
-      throw new Error("Nenhuma sessão ativa.");
+      throw new Error("Nenhuma sessêo ativa.");
     if (action === "pause" && c.state === "running")
       this.store.db
         .prepare(

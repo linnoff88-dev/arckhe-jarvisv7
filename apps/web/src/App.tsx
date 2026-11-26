@@ -69,7 +69,7 @@ const states: Record<string, string> = {
   cancelled: "Interrompido",
   interrupted: "Interrompido",
   unknown: "Confirmar no provedor",
-  needs_attention: "Precisa de atenção",
+  needs_attention: "Precisa de atençêo",
 };
 const active = (r: Run) =>
   [
@@ -238,7 +238,7 @@ export default function App() {
         >
           Nova conversa
         </Button>
-        <nav aria-label="Navegação principal">
+        <nav aria-label="Navegaçêo principal">
           {navigation.map((n) => (
             <button
               key={n.id}
@@ -549,7 +549,7 @@ function Chat({
       if (share && sendingImage && video.current) {
         const canvas = document.createElement("canvas"),
           v = video.current;
-        if (!v.videoWidth) throw new Error("A captura ainda não está pronta.");
+        if (!v.videoWidth) throw new Error("A captura ainda nêo está pronta.");
         const scale = Math.min(1, 1440 / v.videoWidth);
         canvas.width = v.videoWidth * scale;
         canvas.height = v.videoHeight * scale;
@@ -613,7 +613,7 @@ function Chat({
       (window as any).webkitSpeechRecognition;
     if (!Constructor) {
       onError(
-        "Reconhecimento de voz não disponível neste navegador. Use o campo de texto.",
+        "Reconhecimento de voz nêo disponível neste navegador. Use o campo de texto.",
       );
       return;
     }
@@ -627,7 +627,7 @@ function Chat({
     r.onend = () => setListening(false);
     r.onerror = () => {
       setListening(false);
-      onError("Não foi possível ouvir. Confira a permissão do microfone.");
+      onError("Nêo foi possível ouvir. Confira a permissêo do microfone.");
     };
     r.onresult = (event: any) => {
       clearTimeout(finish.current);
@@ -677,7 +677,7 @@ function Chat({
       }, 0);
     } catch {
       onError(
-        "Compartilhamento não iniciado. Escolha uma tela ou continue por texto.",
+        "Compartilhamento nêo iniciado. Escolha uma tela ou continue por texto.",
       );
     }
   }
@@ -858,29 +858,29 @@ function Chat({
                   {
                     {
                       vault: "notas e memórias",
-                      communication: "comunicação e agenda",
+                      communication: "comunicaçêo e agenda",
                       task: "tarefa",
                       general: "conversa geral",
-                      insufficient: "contexto completo por precaução",
+                      insufficient: "contexto completo por precauçêo",
                     }[reflex.route]
                   }
                   .
                 </p>
                 <p>
                   {reflex.evidenceIds.length} notas candidatas. Encontrar uma
-                  nota não comprova que ela responde à pergunta.
+                  nota nêo comprova que ela responde à pergunta.
                 </p>
                 {reflex.source === "fallback" && (
                   <p>
-                    Confira a conexão OpenRouter. Esta resposta continuou com o
+                    Confira a conexêo OpenRouter. Esta resposta continuou com o
                     roteamento local.
                   </p>
                 )}
                 {reflex.answers && (
                   <>
                     <p>
-                      Probabilidades do JEV; não representam acerto medido nem
-                      autorização para agir.
+                      Probabilidades do JEV; nêo representam acerto medido nem
+                      autorizaçêo para agir.
                     </p>
                     <pre>
                       {JSON.stringify(
@@ -1384,7 +1384,7 @@ function Graph({ onNote, notes }: any) {
         }, 400);
       } catch {
         setError(
-          "O mapa 3D não está disponível neste navegador. Seus documentos continuam acessíveis na lista abaixo.",
+          "O mapa 3D nêo está disponível neste navegador. Seus documentos continuam acessíveis na lista abaixo.",
         );
       }
     })();
@@ -1404,7 +1404,7 @@ function Graph({ onNote, notes }: any) {
         <div className="inline-note">
           <BookOpen size={20} />
           <div>
-            <strong>Seus documentos ainda não têm conexões.</strong>
+            <strong>Seus documentos ainda nêo têm conexões.</strong>
             <p>
               Edite uma nota e inclua [[Título]] com o título exato de outro
               documento para criar uma referência. Abra um documento pela lista
@@ -1491,7 +1491,7 @@ function Media({ settings, runs, act, onSettings }: any) {
             setWorking(false);
           }}
         >
-          <div className="segmented" role="group" aria-label="Tipo de criação">
+          <div className="segmented" role="group" aria-label="Tipo de criaçêo">
             <button
               type="button"
               className={kind === "image" ? "active" : ""}
@@ -1565,7 +1565,7 @@ function Media({ settings, runs, act, onSettings }: any) {
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
             />
-            Autorizo este pedido com meus créditos Kie. O custo exato não está
+            Autorizo este pedido com meus créditos Kie. O custo exato nêo está
             disponível nesta interface.
           </label>
           <p className="field-help">
@@ -1620,7 +1620,7 @@ function Media({ settings, runs, act, onSettings }: any) {
                     </span>
                     <a
                       href={"/api/assets/" + a.id + "?download=1"}
-                      aria-label="Baixar criação"
+                      aria-label="Baixar criaçêo"
                     >
                       <Download size={17} />
                     </a>
@@ -1727,7 +1727,7 @@ function Tasks({ runs, act }: any) {
         </div>
       ) : (
         <Empty icon={ListTodo} title="Um passo de cada vez">
-          <p>Suas conversas e gerações aparecerão aqui quando você começar.</p>
+          <p>Suas conversas e gerações aparecerêo aqui quando você começar.</p>
         </Empty>
       )}
     </section>
@@ -1771,7 +1771,7 @@ function Focus({ enabled, onError, onSettings }: any) {
               className={`status-dot ${focus?.state !== "running" ? "dim" : ""}`}
             />
             {focus?.state === "running"
-              ? "Sessão em andamento"
+              ? "Sessêo em andamento"
               : focus?.state === "paused"
                 ? "Pausa, sem pressa"
                 : "Pronto quando você estiver"}
@@ -1810,7 +1810,7 @@ function Focus({ enabled, onError, onSettings }: any) {
                     }
                   }}
                 >
-                  Começar sessão
+                  Começar sessêo
                 </Button>
               ) : (
                 <Button onClick={onSettings}>
@@ -1842,19 +1842,19 @@ function Focus({ enabled, onError, onSettings }: any) {
               <Monitor size={18} />
               <strong>Acompanhamento manual</strong>
               <p>
-                Nesta versão, o Jarvis não observa suas abas nem avalia sua
+                Nesta versêo, o Jarvis nêo observa suas abas nem avalia sua
                 postura.
               </p>
             </div>
             {running && (
               <Button onClick={() => void act("drift")}>
-                Registrar distração · {focus.drifts}
+                Registrar distraçêo · {focus.drifts}
               </Button>
             )}
           </div>
           {focus && !running && (
             <p className="muted">
-              Última sessão: {Math.floor(focus.elapsed_seconds / 60)} minutos ·{" "}
+              Última sessêo: {Math.floor(focus.elapsed_seconds / 60)} minutos ·{" "}
               {focus.drifts} distrações registradas.
             </p>
           )}
@@ -1934,7 +1934,7 @@ function Preferences({
       <div
         className="settings-tabs"
         role="group"
-        aria-label="Áreas de configuração"
+        aria-label="Áreas de configuraçêo"
       >
         {[
           ["brain", "Cérebro"],
@@ -2036,7 +2036,7 @@ function Preferences({
                     }
                   />
                   Habilitar o runtime Claude da minha conta. Li as condições de
-                  acesso e distribuição em docs/provedores-e-autenticacao.md.
+                  acesso e distribuiçêo em docs/provedores-e-autenticacao.md.
                 </label>
               )}
               <div className="inline-note">
@@ -2050,7 +2050,7 @@ function Preferences({
                   >
                     Conexões
                   </button>
-                  . Trocar de cérebro não remove notas ou memórias.
+                  . Trocar de cérebro nêo remove notas ou memórias.
                 </p>
               </div>
             </>
@@ -2083,7 +2083,7 @@ function Preferences({
                     }}
                   >
                     <option value="knowledge">Conhecimento</option>
-                    <option value="creative">Criação</option>
+                    <option value="creative">Criaçêo</option>
                     <option value="work">Assistente de trabalho</option>
                     <option value="custom">Personalizado</option>
                   </select>
@@ -2103,7 +2103,7 @@ function Preferences({
                   [
                     "reflexEnabled",
                     "JEV · roteamento Reflex",
-                    "Usa sua conexão OpenRouter para cinco decisões antes da resposta. Envia o pedido e até seis trechos de notas; há consumo de API. Em falha, continua localmente.",
+                    "Usa sua conexêo OpenRouter para cinco decisões antes da resposta. Envia o pedido e até seis trechos de notas; há consumo de API. Em falha, continua localmente.",
                   ],
                   [
                     "voice",
@@ -2118,7 +2118,7 @@ function Preferences({
                   [
                     "screenEnabled",
                     "Contexto de tela",
-                    "Disponibilizar o botão de compartilhamento; não inicia captura sozinho.",
+                    "Disponibilizar o botêo de compartilhamento; nêo inicia captura sozinho.",
                   ],
                   [
                     "focusEnabled",
@@ -2158,7 +2158,7 @@ function Preferences({
                   }
                 />
                 <span className="field-help">
-                  É um limite local de quantidade, não uma estimativa de preço
+                  É um limite local de quantidade, nêo uma estimativa de preço
                   do provedor.
                 </span>
               </label>
@@ -2181,7 +2181,7 @@ function Preferences({
             </Button>
           </div>
           <p className="muted">
-            O Jarvis não recebe tokens OAuth. Cada runtime gerencia seu próprio
+            O Jarvis nêo recebe tokens OAuth. Cada runtime gerencia seu próprio
             login.
           </p>
           <div className="connection-list">
@@ -2233,7 +2233,7 @@ function Preferences({
                           void act(async () => {
                             await remove("/connections/" + c.id);
                             await reconnect();
-                          }, "Preferência local removida. Contas globais dos CLIs não foram encerradas.")
+                          }, "Preferência local removida. Contas globais dos CLIs nêo foram encerradas.")
                         }
                       >
                         <LogOut size={17} />
@@ -2267,7 +2267,7 @@ function Preferences({
                 });
                 setSecret("");
                 await reconnect();
-              }, "Credencial salva apenas nesta instalação.");
+              }, "Credencial salva apenas nesta instalaçêo.");
             }}
           >
             <h3>Conectar uma API</h3>
@@ -2299,11 +2299,11 @@ function Preferences({
               </label>
             </div>
             <Button type="submit" icon={Save}>
-              Salvar conexão
+              Salvar conexêo
             </Button>
             <p className="field-help">
-              Arquivo local protegido por permissões do sistema. A chave não é
-              mostrada novamente nem incluída na exportação.
+              Arquivo local protegido por permissões do sistema. A chave nêo é
+              mostrada novamente nem incluída na exportaçêo.
             </p>
           </form>
         </div>
@@ -2328,8 +2328,8 @@ function Preferences({
             <div>
               <h3>Importar notas e memórias</h3>
               <p>
-                Adiciona o conteúdo de uma exportação sem sobrescrever seus
-                documentos. Não restaura conversas ou preferências.
+                Adiciona o conteúdo de uma exportaçêo sem sobrescrever seus
+                documentos. Nêo restaura conversas ou preferências.
               </p>
             </div>
             <Button
@@ -2388,7 +2388,7 @@ function Preferences({
               <Tag>v0.2.0</Tag>
             </div>
             <p className="muted">
-              Nesta versão, a consulta verifica releases. A instalação de
+              Nesta versêo, a consulta verifica releases. A instalaçêo de
               atualizações é manual e preserva sua pasta de dados.
             </p>
             <Button
@@ -2407,7 +2407,7 @@ function Preferences({
               <div className="update-result">
                 <p>
                   {updates.message ??
-                    `Versão publicada: ${updates.latest ?? "nenhuma"}. Instalada: ${updates.current}.`}
+                    `Versêo publicada: ${updates.latest ?? "nenhuma"}. Instalada: ${updates.current}.`}
                 </p>
                 {updates.url && (
                   <a href={updates.url} target="_blank" rel="noreferrer">
@@ -2419,7 +2419,7 @@ function Preferences({
             )}
           </div>
           <details className="diagnostics">
-            <summary>Diagnóstico da instalação</summary>
+            <summary>Diagnóstico da instalaçêo</summary>
             <pre>{JSON.stringify(diagnostics, null, 2)}</pre>
           </details>
         </div>
@@ -2481,7 +2481,7 @@ function Onboarding({
                 ],
                 [
                   "creative",
-                  "Criação",
+                  "Criaçêo",
                   "Conhecimento, imagens, vídeos e biblioteca.",
                 ],
                 [
@@ -2626,7 +2626,7 @@ function ConversationBrain({ brain, model, close, save, onError }: any) {
       >
         <p className="field-help">
           O histórico continua nesta conversa. As próximas mensagens e os
-          trechos selecionados serão enviados ao provedor escolhido. O esforço
+          trechos selecionados serêo enviados ao provedor escolhido. O esforço
           segue sua preferência global.
         </p>
         <label>

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-test("instalação, memória, histórico e troca de cérebro", async ({ page }) => {
+test("instalaçêo, memória, histórico e troca de cérebro", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
@@ -39,7 +39,7 @@ test("instalação, memória, histórico e troca de cérebro", async ({ page }) 
     .getByRole("button", { name: "Enviar mensagem", exact: true })
     .click();
   await expect(page.locator(".messages")).toContainText(
-    "sem interpretação por IA",
+    "sem interpretaçêo por IA",
   );
   expect(errors).toEqual([]);
 });
@@ -78,7 +78,7 @@ test("JEV pode ser ativado e fallback fica visível sem credencial", async ({
   await page.getByRole("button", { name: "Conversa", exact: true }).click();
   await page
     .getByLabel("Mensagem para o Jarvis")
-    .fill("Quais são minhas notas do projeto?");
+    .fill("Quais sêo minhas notas do projeto?");
   await page
     .getByRole("button", { name: "Enviar mensagem", exact: true })
     .click();
@@ -87,7 +87,7 @@ test("JEV pode ser ativado e fallback fica visível sem credencial", async ({
   ).toBeVisible();
   await page.locator("summary").filter({ hasText: "JEV indisponível" }).click();
   await expect(
-    page.getByText("Confira a conexão OpenRouter.", { exact: false }),
+    page.getByText("Confira a conexêo OpenRouter.", { exact: false }),
   ).toBeVisible();
   await page.screenshot({ path: "/tmp/jarvis-jev-desktop.png" });
   await page.setViewportSize({ width: 390, height: 844 });
