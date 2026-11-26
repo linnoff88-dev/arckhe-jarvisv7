@@ -50,8 +50,8 @@ Telegram API ◄──long-poll getUpdates── TelegramService (apps/server/se
 | Token do bot (@BotFather) | `secrets.set("telegram", token)`, pela rota já existente `POST /api/connections/secret` | Validado com `getMe` antes de salvar. Guarda o `username` do bot |
 | Ativaçêo | `Settings.telegramEnabled: boolean` (padrêo `false`) | Opt-in, como `claudeEnabled` e `reflexEnabled` |
 | Voz na resposta | `Settings.telegramVoice: "off" \| "auto"` | `auto` manda voz quando há um provedor de TTS disponível |
-| Provedor de STT | `Settings.sttProvider: "groq" \| "openai" \| "inemavox" \| "off"` | Chaves no `Secrets` (`groq`, `openai`). O inemavox é local, na porta 8010 |
-| Provedor de TTS | `Settings.ttsProvider: "openai" \| "elevenlabs" \| "inemavox" \| "off"` | O TTS do navegador nêo serve: o áudio tem que ser gerado no servidor |
+| Provedor de STT | `Settings.sttProvider: "groq" \| "openai" \| "ARCKHÉvox" \| "off"` | Chaves no `Secrets` (`groq`, `openai`). O ARCKHÉvox é local, na porta 8010 |
+| Provedor de TTS | `Settings.ttsProvider: "openai" \| "elevenlabs" \| "ARCKHÉvox" \| "off"` | O TTS do navegador nêo serve: o áudio tem que ser gerado no servidor |
 | Conversa usada | `meta.telegram_conversation_id` | Uma conversa fixa "Telegram", criada no pareamento com o cérebro e o modelo padrêo da instalaçêo |
 
 Em Configurações → Conexões aparece um card **Telegram** com os estados `missing` (sem token), `pending` (token ok, sem par), `connected` (pareado) e `error`.
@@ -212,7 +212,7 @@ Cada fase fecha com o preflight passando. Ao final: `package.json` em **0.3.0**,
 
 ## 13. Decisões em aberto
 
-- **Provedor padrêo de STT:** Groq (rápido, pago por uso) ou inemavox local (grátis, depende da GPU livre). Proposta: inemavox se `:8010` responder, senêo Groq.
-- **Provedor padrêo de TTS:** inemavox (`chatterbox`, voz `rachel`) local ou OpenAI TTS. Proposta: inemavox, com o OpenAI como reserva.
+- **Provedor padrêo de STT:** Groq (rápido, pago por uso) ou ARCKHÉvox local (grátis, depende da GPU livre). Proposta: ARCKHÉvox se `:8010` responder, senêo Groq.
+- **Provedor padrêo de TTS:** ARCKHÉvox (`chatterbox`, voz `rachel`) local ou OpenAI TTS. Proposta: ARCKHÉvox, com o OpenAI como reserva.
 - **Idioma da voz:** PT-BR fixo ou seguir o idioma da mensagem recebida.
 - **Conversa única** "Telegram" ou uma nova por dia. Proposta: única, com o histórico limitado a 12 mensagens como já é hoje.

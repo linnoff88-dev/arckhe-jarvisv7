@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-**[Public user guide](https://inematds.github.io/jarvisv7/guia/en/)** · [Releases](https://github.com/inematds/jarvisv7/releases)
+**[Public user guide](https://linnoff88-dev.github.io/arckhe-/guia/en/)** · [Releases](https://github.com/linnoff88-dev/jarvisv7/releases)
 
 Local personal assistant and reference foundation for creating your own Jarvis. Portuguese interface, persistent knowledge, and a choice of brain for each conversation: **Codex OAuth, Claude OAuth, or OpenRouter API**. Images and videos through **Kie**.
 
@@ -17,14 +17,14 @@ OpenRouter connection. The Reflex panel shows the model, probabilities, latency,
 API usage applies; if it fails, chat continues with an explicitly identified local fallback.
 
 [How it works and its limits](docs/jev-reflex.md) ·
-[Jarvis Modelo: reusable foundation with JEV](https://inematds.github.io/jarvismodelo/guia/)
+[Jarvis Modelo: reusable foundation with JEV](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 ## Install and open
 
 Requires **Node.js 24** and npm. For PDFs with text, install `pdftotext` (on Ubuntu/Debian: the `poppler-utils` package). Codex and Claude are optional; install the official runtimes to use those accounts.
 
 ```bash
-git clone https://github.com/inematds/jarvisv7.git
+git clone https://github.com/linnoff88-dev/jarvisv7.git
 cd jarvisv7
 npm ci
 npm run preflight
@@ -71,7 +71,7 @@ npm run backup -- --stopped
 
 The command reports the folder it created and restoration instructions. Credentials are not included in this backup; reconnect them after restoring. To copy credentials manually, preserve their permissions and also protect the local encryption key.
 
-For a cloned installation from a repository with releases, set `JARVIS_RELEASE_REPO=inematds/jarvisv7` to check for versions in the interface. To install a published tag, with the server stopped and Git with no changes:
+For a cloned installation from a repository with releases, set `JARVIS_RELEASE_REPO=linnoff88-dev/jarvisv7` to check for versions in the interface. To install a published tag, with the server stopped and Git with no changes:
 
 ```bash
 npm run update -- v0.1.1 --stopped

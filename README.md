@@ -8,7 +8,7 @@
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
-**[Guia pêÂºblico de uso](https://inematds.github.io/jarvisv7/guia/)** êÂ· [VersêÂµes](https://github.com/inematds/jarvisv7/releases)
+**[Guia pêÂºblico de uso](https://linnoff88-dev.github.io/arckhe-/guia/)** êÂ· [VersêÂµes](https://github.com/linnoff88-dev/jarvisv7/releases)
 
 Assistente pessoal local e base de referêÂªncia para criar seu prêÂ³prio Jarvis. Interface em portuguêÂªs, conhecimento persistente e escolha de cêÂ©rebro por conversa: **Codex OAuth, Claude OAuth ou OpenRouter API**. Imagens e vêÂ­deos pela **Kie**.
 
@@ -23,14 +23,14 @@ OpenRouter. O painel Reflex mostra modelo, probabilidades, latêÂªncia e cus
 HêÂ¡ consumo de API; em falha, o chat continua com fallback local explicitamente identificado.
 
 [Como funciona e limites](docs/jev-reflex.md) êÂ·
-[Jarvis Modelo: base reutilizêÂ¡vel com JEV](https://inematds.github.io/jarvismodelo/guia/)
+[Jarvis Modelo: base reutilizêÂ¡vel com JEV](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 ## Instalar e abrir
 
 Requer **Node.js 24** e npm. Para PDFs com texto, instale `pdftotext` (no Ubuntu/Debian: pacote `poppler-utils`). Codex e Claude sêÂ£o opcionais; instale os runtimes oficiais para usar essas contas.
 
 ```bash
-git clone https://github.com/inematds/jarvisv7.git
+git clone https://github.com/linnoff88-dev/jarvisv7.git
 cd jarvisv7
 npm ci
 npm run preflight
@@ -77,7 +77,7 @@ npm run backup -- --stopped
 
 O comando informa a pasta criada e as instruêÂ§êÂµes de restauraêÂ§êÂ£o. Credenciais ficam fora desse backup; reconecte-as apêÂ³s restaurar. Para copiar credenciais manualmente, preserve as permissêÂµes e proteja tambêÂ©m a chave local de criptografia.
 
-Para uma instalaêÂ§êÂ£o clonada de um repositêÂ³rio com releases, configure `JARVIS_RELEASE_REPO=inematds/jarvisv7` para consultar versêÂµes na interface. Para instalar uma tag publicada, com o servidor parado e o Git sem alteraêÂ§êÂµes:
+Para uma instalaêÂ§êÂ£o clonada de um repositêÂ³rio com releases, configure `JARVIS_RELEASE_REPO=linnoff88-dev/jarvisv7` para consultar versêÂµes na interface. Para instalar uma tag publicada, com o servidor parado e o Git sem alteraêÂ§êÂµes:
 
 ```bash
 npm run update -- v0.1.1 --stopped
