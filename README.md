@@ -1,10 +1,10 @@
-[![arckhe-jarvisv7 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-jarvisv7/)
+[![arckhe-jarvisv7 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-jarvisv7/guia/index.html)
 
 # Jarvis v7
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-**[Guia público de uso](https://linnoff88-dev.github.io/arckhe-jarvisv7/guia/)** · [Versões](https://github.com/linnoff88-dev/arckhe-jarvisv7/releases)
+**[Guia público de uso](https://linnoff88-dev.github.io/arckhe-jarvisv7/guia/index.html)** · [Versões](https://github.com/linnoff88-dev/arckhe-jarvisv7/releases)
 
 Assistente pessoal local e base de referência para criar seu próprio Jarvis. Interface em português, conhecimento persistente e escolha de cérebro por conversa: **Codex OAuth, Claude OAuth ou OpenRouter API**. Imagens e vídeos pela **Kie**.
 
@@ -19,7 +19,7 @@ OpenRouter. O painel Reflex mostra modelo, probabilidades, latência e custo rep
 Há consumo de API; em falha, o chat continua com fallback local explicitamente identificado.
 
 [Como funciona e limites](docs/jev-reflex.md) ·
-[Jarvis Modelo: base reutilizável com JEV](https://linnoff88-dev.github.io/arckhe-jarvisv7/guia/)
+[Jarvis Modelo: base reutilizável com JEV](https://linnoff88-dev.github.io/arckhe-jarvisv7/guia/index.html)
 
 ## Instalar e abrir
 
