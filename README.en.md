@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-**[Public user guide](https://linnoff88-dev.github.io/arckhe-/guia/en/)** · [Releases](https://github.com/linnoff88-dev/arckhe-jarvisv7/releases)
+**[Public user guide](https://linnoff88-dev.github.io/arckhe-jarvisv7/guia/en/)** · [Releases](https://github.com/linnoff88-dev/arckhe-jarvisv7/releases)
 
 Local personal assistant and reference foundation for creating your own Jarvis. Portuguese interface, persistent knowledge, and a choice of brain for each conversation: **Codex OAuth, Claude OAuth, or OpenRouter API**. Images and videos through **Kie**.
 
@@ -17,14 +17,14 @@ OpenRouter connection. The Reflex panel shows the model, probabilities, latency,
 API usage applies; if it fails, chat continues with an explicitly identified local fallback.
 
 [How it works and its limits](docs/jev-reflex.md) ·
-[Jarvis Modelo: reusable foundation with JEV](https://linnoff88-dev.github.io/arckhe-/guia/)
+[Jarvis Modelo: reusable foundation with JEV](https://linnoff88-dev.github.io/arckhe-jarvisv7/guia/)
 
 ## Install and open
 
 Requires **Node.js 24** and npm. For PDFs with text, install `pdftotext` (on Ubuntu/Debian: the `poppler-utils` package). Codex and Claude are optional; install the official runtimes to use those accounts.
 
 ```bash
-git clone https://github.com/linnoff88-dev/jarvisv7.git
+git clone https://github.com/linnoff88-dev/arckhe-jarvisv7.git
 cd jarvisv7
 npm ci
 npm run preflight

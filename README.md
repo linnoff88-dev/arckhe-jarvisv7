@@ -1,91 +1,87 @@
-ï»¿# Jarvis v7
+[![arckhe-jarvisv7 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-jarvisv7/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# Jarvis v7
 
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-**ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
+**[Guia público de uso](https://linnoff88-dev.github.io/arckhe-jarvisv7/guia/)** · [Versões](https://github.com/linnoff88-dev/arckhe-jarvisv7/releases)
 
-**[Guia pêÂºblico de uso](https://linnoff88-dev.github.io/arckhe-/guia/)** êÂ· [VersêÂµes](https://github.com/linnoff88-dev/arckhe-jarvisv7/releases)
+Assistente pessoal local e base de referência para criar seu próprio Jarvis. Interface em português, conhecimento persistente e escolha de cérebro por conversa: **Codex OAuth, Claude OAuth ou OpenRouter API**. Imagens e vídeos pela **Kie**.
 
-Assistente pessoal local e base de referêÂªncia para criar seu prêÂ³prio Jarvis. Interface em portuguêÂªs, conhecimento persistente e escolha de cêÂ©rebro por conversa: **Codex OAuth, Claude OAuth ou OpenRouter API**. Imagens e vêÂ­deos pela **Kie**.
+Esta entrega é a versão **0.2.0**. O [estado de implementação](docs/estado-da-implementacao.md) separa o que funciona do que ainda está no plano. O nome do projeto continua Jarvis v7; 0.1.0 é a versão do software.
 
-Esta entrega êÂ© a versêÂ£o **0.2.0**. O [estado de implementaêÂ§êÂ£o](docs/estado-da-implementacao.md) separa o que funciona do que ainda estêÂ¡ no plano. O nome do projeto continua Jarvis v7; 0.1.0 êÂ© a versêÂ£o do software.
+## Novidade: JEV Reflex — cinco decisões antes da resposta
 
-## Novidade: JEV Reflex ê¢â¬â cinco decisêÂµes antes da resposta
+O **JEV real** orienta o chat antes do cérebro principal: destino do pedido,
+completude, direcionamento ao assistente, necessidade de ação e cobertura das notas.
+Ative **Configurações → Preferências → JEV · roteamento Reflex**, usando sua conexão
+OpenRouter. O painel Reflex mostra modelo, probabilidades, latência e custo reportado.
+Há consumo de API; em falha, o chat continua com fallback local explicitamente identificado.
 
-O **JEV real** orienta o chat antes do cêÂ©rebro principal: destino do pedido,
-completude, direcionamento ao assistente, necessidade de aêÂ§êÂ£o e cobertura das notas.
-Ative **ConfiguraêÂ§êÂµes ê¢â â PreferêÂªncias ê¢â â JEV êÂ· roteamento Reflex**, usando sua conexêÂ£o
-OpenRouter. O painel Reflex mostra modelo, probabilidades, latêÂªncia e custo reportado.
-HêÂ¡ consumo de API; em falha, o chat continua com fallback local explicitamente identificado.
-
-[Como funciona e limites](docs/jev-reflex.md) êÂ·
-[Jarvis Modelo: base reutilizêÂ¡vel com JEV](https://linnoff88-dev.github.io/arckhe-/guia/)
+[Como funciona e limites](docs/jev-reflex.md) ·
+[Jarvis Modelo: base reutilizável com JEV](https://linnoff88-dev.github.io/arckhe-jarvisv7/guia/)
 
 ## Instalar e abrir
 
-Requer **Node.js 24** e npm. Para PDFs com texto, instale `pdftotext` (no Ubuntu/Debian: pacote `poppler-utils`). Codex e Claude sêÂ£o opcionais; instale os runtimes oficiais para usar essas contas.
+Requer **Node.js 24** e npm. Para PDFs com texto, instale `pdftotext` (no Ubuntu/Debian: pacote `poppler-utils`). Codex e Claude são opcionais; instale os runtimes oficiais para usar essas contas.
 
 ```bash
-git clone https://github.com/linnoff88-dev/jarvisv7.git
+git clone https://github.com/linnoff88-dev/arckhe-jarvisv7.git
 cd jarvisv7
 npm ci
 npm run preflight
 npm start
 ```
 
-Abra **http://127.0.0.1:4700**. Escolha um perfil no primeiro acesso; as notas de exemplo sêÂ£o fictêÂ­cias e opcionais. O servidor escuta apenas nesta mêÂ¡quina. Um celular precisa de uma instalaêÂ§êÂ£o ou acesso remoto êÂ  mêÂ¡quina; a interface responsiva nêÂ£o abre a aplicaêÂ§êÂ£o na rede.
+Abra **http://127.0.0.1:4700**. Escolha um perfil no primeiro acesso; as notas de exemplo são fictícias e opcionais. O servidor escuta apenas nesta máquina. Um celular precisa de uma instalação ou acesso remoto à máquina; a interface responsiva não abre a aplicação na rede.
 
-NêÂ£o êÂ© preciso configurar um serviêÂ§o para explorar notas e a busca local, que devolve trechos e nêÂ£o produz respostas por IA.
+Não é preciso configurar um serviço para explorar notas e a busca local, que devolve trechos e não produz respostas por IA.
 
-## Escolher cêÂ©rebro e mêÂ³dulos
+## Escolher cérebro e módulos
 
-1. Em **ConfiguraêÂ§êÂµes ê¢â â ConexêÂµes**, conecte os serviêÂ§os desejados.
-2. **Codex:** use a conta ChatGPT do runtime oficial. Um login existente êÂ© reconhecido; o botêÂ£o Conectar inicia o fluxo no navegador.
-3. **Claude:** execute `claude auth login` no terminal. Habilite a integraêÂ§êÂ£o pessoal em CêÂ©rebro; veja as [condiêÂ§êÂµes e limites de autenticaêÂ§êÂ£o](docs/provedores-e-autenticacao.md).
-4. **OpenRouter / Kie:** cole sua prêÂ³pria credencial no campo local do serviêÂ§o. Os tokens OAuth dos CLIs nêÂ£o sêÂ£o lidos ou reutilizados como chaves de API.
-5. Em **CêÂ©rebro**, selecione provedor, modelo e esforêÂ§o. O catêÂ¡logo Codex vem da instalaêÂ§êÂ£o/conta; OpenRouter vem do serviêÂ§o. Claude usa aliases oficiais do runtime.
-6. No campo de conversa, clique no provedor para trocar o cêÂ©rebro daquela conversa mantendo o histêÂ³rico. O prêÂ³ximo provedor receberêÂ¡ o histêÂ³rico limitado e as notas selecionadas.
-7. Em **PreferêÂªncias**, habilite voz, compartilhamento de tela, mêÂ­dia e foco; ajuste a personalidade e o limite diêÂ¡rio de pedidos de mêÂ­dia.
+1. Em **Configurações → Conexões**, conecte os serviços desejados.
+2. **Codex:** use a conta ChatGPT do runtime oficial. Um login existente é reconhecido; o botão Conectar inicia o fluxo no navegador.
+3. **Claude:** execute `claude auth login` no terminal. Habilite a integração pessoal em Cérebro; veja as [condições e limites de autenticação](docs/provedores-e-autenticacao.md).
+4. **OpenRouter / Kie:** cole sua própria credencial no campo local do serviço. Os tokens OAuth dos CLIs não são lidos ou reutilizados como chaves de API.
+5. Em **Cérebro**, selecione provedor, modelo e esforço. O catálogo Codex vem da instalação/conta; OpenRouter vem do serviço. Claude usa aliases oficiais do runtime.
+6. No campo de conversa, clique no provedor para trocar o cérebro daquela conversa mantendo o histórico. O próximo provedor receberá o histórico limitado e as notas selecionadas.
+7. Em **Preferências**, habilite voz, compartilhamento de tela, mídia e foco; ajuste a personalidade e o limite diário de pedidos de mídia.
 
-Mais esforêÂ§o pode consumir mais tempo e cota. Use `medium` para o cotidiano e aumente quando a tarefa exigir. Os valores disponêÂ­veis dependem do modelo.
+Mais esforço pode consumir mais tempo e cota. Use `medium` para o cotidiano e aumente quando a tarefa exigir. Os valores disponíveis dependem do modelo.
 
 ## Usar
 
-- Importe Markdown, TXT e PDFs textuais em **Conhecimento**; edite e remova documentos pela prêÂ³pria interface.
-- Escreva **ê¢â¬ÅLembre queê¢â¬Â¦ê¢â¬Â** para salvar uma memêÂ³ria de verdade. Revise em **MemêÂ³rias**.
-- Pergunte sobre os documentos. As fontes abrem o trecho preservado no momento da resposta, alêÂ©m de permitir abrir o documento atual.
-- Consulte o **HistêÂ³rico** da conversa, inclusive em telas pequenas.
-- O mapa conecta referêÂªncias por têÂ­tulo e `[[links]]`; nêÂ£o infere relaêÂ§êÂµes semêÂ¢nticas.
-- Compartilhe explicitamente a tela e envie um frame junto da pergunta a um modelo com visêÂ£o. NêÂ£o hêÂ¡ observaêÂ§êÂ£o contêÂ­nua ou controle do computador.
-- O microfone usa reconhecimento do navegador quando disponêÂ­vel, que pode depender de serviêÂ§o remoto. A fala depende das vozes do navegador. NêÂ£o êÂ© um modo de voz continuamente ativo.
-- No **EstêÂºdio**, escolha imagem/vêÂ­deo, confirme o consumo do provedor e acompanhe o trabalho. Arquivos gerados sêÂ£o baixados para sua biblioteca. Pedidos enviados êÂ  Kie nêÂ£o podem ser cancelados por esta interface.
-- **Foco** êÂ© um temporizador manual persistente, com pausa e registro de distraêÂ§êÂµes.
+- Importe Markdown, TXT e PDFs textuais em **Conhecimento**; edite e remova documentos pela própria interface.
+- Escreva **“Lembre que…”** para salvar uma memória de verdade. Revise em **Memórias**.
+- Pergunte sobre os documentos. As fontes abrem o trecho preservado no momento da resposta, além de permitir abrir o documento atual.
+- Consulte o **Histórico** da conversa, inclusive em telas pequenas.
+- O mapa conecta referências por título e `[[links]]`; não infere relações semânticas.
+- Compartilhe explicitamente a tela e envie um frame junto da pergunta a um modelo com visão. Não há observação contínua ou controle do computador.
+- O microfone usa reconhecimento do navegador quando disponível, que pode depender de serviço remoto. A fala depende das vozes do navegador. Não é um modo de voz continuamente ativo.
+- No **Estúdio**, escolha imagem/vídeo, confirme o consumo do provedor e acompanhe o trabalho. Arquivos gerados são baixados para sua biblioteca. Pedidos enviados à Kie não podem ser cancelados por esta interface.
+- **Foco** é um temporizador manual persistente, com pausa e registro de distrações.
 
-## Dados, backup e atualizaêÂ§êÂ£o
+## Dados, backup e atualização
 
-O banco SQLite, a biblioteca e as credenciais locais ficam em `data/`, fora do Git. `JARVIS_DATA_DIR` permite outra localizaêÂ§êÂ£o. Prefira caminho absoluto. A exportaêÂ§êÂ£o JSON nêÂ£o contêÂ©m credenciais e inclui notas, memêÂ³rias, configuraêÂ§êÂµes e histêÂ³rico; a importaêÂ§êÂ£o da interface adiciona somente notas/memêÂ³rias.
+O banco SQLite, a biblioteca e as credenciais locais ficam em `data/`, fora do Git. `JARVIS_DATA_DIR` permite outra localização. Prefira caminho absoluto. A exportação JSON não contém credenciais e inclui notas, memórias, configurações e histórico; a importação da interface adiciona somente notas/memórias.
 
-O snapshot da interface copia o banco com o servidor ativo. Para um backup de banco **e mêÂ­dia**, pare o servidor e execute:
+O snapshot da interface copia o banco com o servidor ativo. Para um backup de banco **e mídia**, pare o servidor e execute:
 
 ```bash
 npm run backup -- --stopped
 ```
 
-O comando informa a pasta criada e as instruêÂ§êÂµes de restauraêÂ§êÂ£o. Credenciais ficam fora desse backup; reconecte-as apêÂ³s restaurar. Para copiar credenciais manualmente, preserve as permissêÂµes e proteja tambêÂ©m a chave local de criptografia.
+O comando informa a pasta criada e as instruções de restauração. Credenciais ficam fora desse backup; reconecte-as após restaurar. Para copiar credenciais manualmente, preserve as permissões e proteja também a chave local de criptografia.
 
-Para uma instalaêÂ§êÂ£o clonada de um repositêÂ³rio com releases, configure `JARVIS_RELEASE_REPO=linnoff88-dev/jarvisv7` para consultar versêÂµes na interface. Para instalar uma tag publicada, com o servidor parado e o Git sem alteraêÂ§êÂµes:
+Para uma instalação clonada de um repositório com releases, configure `JARVIS_RELEASE_REPO=linnoff88-dev/jarvisv7` para consultar versões na interface. Para instalar uma tag publicada, com o servidor parado e o Git sem alterações:
 
 ```bash
 npm run update -- v0.1.1 --stopped
 ```
 
-`v0.1.1` êÂ© um exemplo, nêÂ£o uma release existente. O comando faz backup, busca a tag do seu `origin`, instala dependêÂªncias e executa testes/build. NêÂ£o reinicia o servidor. Em falha, informa a revisêÂ£o anterior; a restauraêÂ§êÂ£o do banco deve respeitar o schema. PersonalizaêÂ§êÂµes de comportamento ficam nas configuraêÂ§êÂµes; mudanêÂ§as no cêÂ³digo devem ficar em sua branch e ser integradas conscientemente. NêÂ£o hêÂ¡ atualizaêÂ§êÂ£o automêÂ¡tica em segundo plano.
+`v0.1.1` é um exemplo, não uma release existente. O comando faz backup, busca a tag do seu `origin`, instala dependências e executa testes/build. Não reinicia o servidor. Em falha, informa a revisão anterior; a restauração do banco deve respeitar o schema. Personalizações de comportamento ficam nas configurações; mudanças no código devem ficar em sua branch e ser integradas conscientemente. Não há atualização automática em segundo plano.
 
-O arquivo `.env.example` documenta opêÂ§êÂµes; nêÂ£o êÂ© carregado automaticamente. Exporte as variêÂ¡veis no shell ou use o mecanismo do seu gerenciador de processos.
+O arquivo `.env.example` documenta opções; não é carregado automaticamente. Exporte as variáveis no shell ou use o mecanismo do seu gerenciador de processos.
 
 ## Desenvolver e contribuir
 
@@ -99,61 +95,54 @@ npm run test:e2e
 ```
 
 - `apps/server`: API local, armazenamento, fila e adaptadores.
-- `apps/web`: aplicaêÂ§êÂ£o React, estilos e componentes.
-- `packages/shared`: tipos e preferêÂªncias padrêÂ£o.
-- `scripts`: diagnêÂ³stico, backup e atualizaêÂ§êÂ£o.
-- `tests`: regras de persistêÂªncia, API, fila e navegador.
-- `docs`: anêÂ¡lise dos materiais, arquitetura, decisêÂµes e roteiro.
-- [Guia de extensêÂ£o](docs/como-estender.md): como adicionar um cêÂ©rebro ou provedor de mêÂ­dia.
+- `apps/web`: aplicação React, estilos e componentes.
+- `packages/shared`: tipos e preferências padrão.
+- `scripts`: diagnóstico, backup e atualização.
+- `tests`: regras de persistência, API, fila e navegador.
+- `docs`: análise dos materiais, arquitetura, decisões e roteiro.
+- [Guia de extensão](docs/como-estender.md): como adicionar um cérebro ou provedor de mídia.
 
-Nunca envie `data/`, arquivos `.env` ou tokens em uma contribuiêÂ§êÂ£o. Os materiais de terceiros recebidos em `docs/` sêÂ£o referêÂªncias locais e estêÂ£o excluêÂ­dos da distribuiêÂ§êÂ£o; este projeto nêÂ£o presume autorizaêÂ§êÂ£o para republicêÂ¡-los.
+Nunca envie `data/`, arquivos `.env` ou tokens em uma contribuição. Os materiais de terceiros recebidos em `docs/` são referências locais e estão excluídos da distribuição; este projeto não presume autorização para republicá-los.
 
-## LicenêÂ§a
+## Licença
 
-CêÂ³digo prêÂ³prio sob [MIT](LICENSE). A licenêÂ§a nêÂ£o abrange os PDFs, transcriêÂ§êÂµes e prompt packs de terceiros usados como referêÂªncia, nem substitui as licenêÂ§as das dependêÂªncias.
+Código próprio sob [MIT](LICENSE). A licença não abrange os PDFs, transcrições e prompt packs de terceiros usados como referência, nem substitui as licenças das dependências.
 
 ## Resolver problemas
 
-| SituaêÂ§êÂ£o | O que fazer |
+| Situação | O que fazer |
 |---|---|
-| `npm`/Node incompatêÂ­vel | Instale Node 24, execute `npm ci` e `npm run doctor`. |
-| Porta ocupada | Encerre a instêÂ¢ncia antiga ou execute `PORT=4703 npm start`. Abra a mesma porta no navegador. |
+| `npm`/Node incompatível | Instale Node 24, execute `npm ci` e `npm run doctor`. |
+| Porta ocupada | Encerre a instância antiga ou execute `PORT=4703 npm start`. Abra a mesma porta no navegador. |
 | Codex/Claude ausente | Instale o CLI oficial do provedor e confira `codex --version` ou `claude --version`. Execute o login da sua conta. |
-| Modelo indisponêÂ­vel | Atualize o runtime e escolha novamente um modelo no catêÂ¡logo; a disponibilidade depende da conta. |
-| Claude nêÂ£o responde | Confira `claude auth status`, o opt-in da integraêÂ§êÂ£o e os limites da conta. |
-| OpenRouter/Kie retorna erro | Confira credencial, saldo, modelo e os detalhes em Trabalhos. Credencial salva nêÂ£o êÂ© confirmaêÂ§êÂ£o de saldo. |
-| MêÂ­dia com submissêÂ£o incerta | Confira o histêÂ³rico da Kie antes de criar outro pedido; o anterior pode ter sido cobrado. |
-| PDF sem texto | Execute OCR externamente ou use um PDF textual; a importaêÂ§êÂ£o nêÂ£o faz OCR. |
-| Mapa sem conexêÂµes | Inclua `[[TêÂ­tulo exato]]` de outro documento em uma nota; a lista acessêÂ­vel permanece disponêÂ­vel. |
-| Voz/tela indisponêÂ­vel | Confira permissêÂµes e suporte do navegador; use texto quando o recurso nêÂ£o estiver disponêÂ­vel. |
-| Interface antiga apêÂ³s recompilar | Reinicie o servidor de produêÂ§êÂ£o e recarregue a pêÂ¡gina. |
+| Modelo indisponível | Atualize o runtime e escolha novamente um modelo no catálogo; a disponibilidade depende da conta. |
+| Claude não responde | Confira `claude auth status`, o opt-in da integração e os limites da conta. |
+| OpenRouter/Kie retorna erro | Confira credencial, saldo, modelo e os detalhes em Trabalhos. Credencial salva não é confirmação de saldo. |
+| Mídia com submissão incerta | Confira o histórico da Kie antes de criar outro pedido; o anterior pode ter sido cobrado. |
+| PDF sem texto | Execute OCR externamente ou use um PDF textual; a importação não faz OCR. |
+| Mapa sem conexões | Inclua `[[Título exato]]` de outro documento em uma nota; a lista acessível permanece disponível. |
+| Voz/tela indisponível | Confira permissões e suporte do navegador; use texto quando o recurso não estiver disponível. |
+| Interface antiga após recompilar | Reinicie o servidor de produção e recarregue a página. |
 
-Para restaurar um backup completo, pare o servidor, escolha uma pasta de dados **vazia**, copie para ela `jarvis.sqlite` e `assets/` do backup e inicie com `JARVIS_DATA_DIR=/caminho/da/pasta npm start`. Reconecte credenciais. Use a versêÂ£o do software compatêÂ­vel com o schema do backup. Mantenha a pasta antiga atêÂ© conferir a restauraêÂ§êÂ£o.
+Para restaurar um backup completo, pare o servidor, escolha uma pasta de dados **vazia**, copie para ela `jarvis.sqlite` e `assets/` do backup e inicie com `JARVIS_DATA_DIR=/caminho/da/pasta npm start`. Reconecte credenciais. Use a versão do software compatível com o schema do backup. Mantenha a pasta antiga até conferir a restauração.
 
-## DocumentaêÂ§êÂ£o completa
+## Documentação completa
 
-O README êÂ© a entrada de instalaêÂ§êÂ£o e operaêÂ§êÂ£o. Os detalhes têÂ©cnicos estêÂ£o nos documentos abaixo; funêÂ§êÂµes futuras estêÂ£o identificadas como planejamento.
+O README é a entrada de instalação e operação. Os detalhes técnicos estão nos documentos abaixo; funções futuras estão identificadas como planejamento.
 
-| Documento | ConteêÂºdo |
+| Documento | Conteúdo |
 |---|---|
-| [Estado da implementaêÂ§êÂ£o](docs/estado-da-implementacao.md) | Recursos entregues, limitaêÂ§êÂµes e o que ainda falta na versêÂ£o 0.1.0 |
-| [AutenticaêÂ§êÂ£o e provedores](docs/provedores-e-autenticacao.md) | OAuth, APIs, condiêÂ§êÂµes de integraêÂ§êÂ£o e referêÂªncias oficiais |
-| [Como estender](docs/como-estender.md) | Adicionar um cêÂ©rebro, um provedor de mêÂ­dia ou criar sua prêÂ³pria versêÂ£o |
-| [ConfiguraêÂ§êÂ£o e atualizaêÂ§êÂµes](docs/configuracao-e-atualizacoes.md) | VisêÂ£o planejada de perfis, configuraêÂ§êÂ£o e evoluêÂ§êÂ£o; consulte o estado para o suporte atual |
-| [Arquitetura e contratos](docs/arquitetura-e-contratos.md) | Contratos e arquitetura de referêÂªncia do plano completo |
-| [Plano mestre](docs/plano-mestre-jarvis-v7.md) | Objetivo, escopo e decisêÂµes do projeto |
-| [Roadmap e critêÂ©rios](docs/roadmap-e-criterios.md) | Fases futuras e critêÂ©rios de aceitaêÂ§êÂ£o |
-| [AnêÂ¡lise consolidada](docs/analise-consolidada.md) | SêÂ­ntese dos materiais que orientaram a base |
-| [ValidaêÂ§êÂ£o 0.1.0](docs/validacao-0.1.0.md) | Testes executados, integraêÂ§êÂ£o OAuth real, limites e revisêÂ£o visual |
-| [Produto](PRODUCT.md) e [design](DESIGN.md) | IntenêÂ§êÂ£o do produto e padrêÂµes da interface construêÂ­da |
-| [Changelog](CHANGELOG.md) | HistêÂ³rico de versêÂµes |
-| [êÂndice de docs](docs/README.md) | Documentos complementares e inventêÂ¡rio histêÂ³rico |
+| [Estado da implementação](docs/estado-da-implementacao.md) | Recursos entregues, limitações e o que ainda falta na versão 0.1.0 |
+| [Autenticação e provedores](docs/provedores-e-autenticacao.md) | OAuth, APIs, condições de integração e referências oficiais |
+| [Como estender](docs/como-estender.md) | Adicionar um cérebro, um provedor de mídia ou criar sua própria versão |
+| [Configuração e atualizações](docs/configuracao-e-atualizacoes.md) | Visão planejada de perfis, configuração e evolução; consulte o estado para o suporte atual |
+| [Arquitetura e contratos](docs/arquitetura-e-contratos.md) | Contratos e arquitetura de referência do plano completo |
+| [Plano mestre](docs/plano-mestre-jarvis-v7.md) | Objetivo, escopo e decisões do projeto |
+| [Roadmap e critérios](docs/roadmap-e-criterios.md) | Fases futuras e critérios de aceitação |
+| [Análise consolidada](docs/analise-consolidada.md) | Síntese dos materiais que orientaram a base |
+| [Validação 0.1.0](docs/validacao-0.1.0.md) | Testes executados, integração OAuth real, limites e revisão visual |
+| [Produto](PRODUCT.md) e [design](DESIGN.md) | Intenção do produto e padrões da interface construída |
+| [Changelog](CHANGELOG.md) | Histórico de versões |
+| [Índice de docs](docs/README.md) | Documentos complementares e inventário histórico |
 
-Os PDFs e prompt packs originais foram recebidos para anêÂ¡lise local e nêÂ£o acompanham o clone pêÂºblico. Sua ausêÂªncia nêÂ£o impede instalar, testar ou adaptar o aplicativo.
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+Os PDFs e prompt packs originais foram recebidos para análise local e não acompanham o clone público. Sua ausência não impede instalar, testar ou adaptar o aplicativo.
