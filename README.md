@@ -1,14 +1,14 @@
 ï»¿# Jarvis v7
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
-**[Guia pêÂºblico de uso](https://linnoff88-dev.github.io/arckhe-/guia/)** êÂ· [VersêÂµes](https://github.com/linnoff88-dev/jarvisv7/releases)
+**[Guia pêÂºblico de uso](https://linnoff88-dev.github.io/arckhe-/guia/)** êÂ· [VersêÂµes](https://github.com/linnoff88-dev/arckhe-jarvisv7/releases)
 
 Assistente pessoal local e base de referêÂªncia para criar seu prêÂ³prio Jarvis. Interface em portuguêÂªs, conhecimento persistente e escolha de cêÂ©rebro por conversa: **Codex OAuth, Claude OAuth ou OpenRouter API**. Imagens e vêÂ­deos pela **Kie**.
 
@@ -154,6 +154,6 @@ Os PDFs e prompt packs originais foram recebidos para anêÂ¡lise local e nê
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

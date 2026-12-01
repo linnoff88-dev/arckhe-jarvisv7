@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-**[Guía pública de uso](https://linnoff88-dev.github.io/arckhe-/guia/es/)** · [Versiones](https://github.com/linnoff88-dev/jarvisv7/releases)
+**[Guía pública de uso](https://linnoff88-dev.github.io/arckhe-/guia/es/)** · [Versiones](https://github.com/linnoff88-dev/arckhe-jarvisv7/releases)
 
 Asistente personal local y base de referencia para crear tu propio Jarvis. Interfaz en portugués, conocimiento persistente y elección de cerebro para cada conversación: **Codex OAuth, Claude OAuth u OpenRouter API**. Imágenes y videos a través de **Kie**.
 

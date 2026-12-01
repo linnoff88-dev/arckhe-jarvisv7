@@ -13,7 +13,7 @@ Começar com um backend e um worker local. Nêo exigir Redis, Kubernetes, banco 
 ## Estrutura sugerida do repositório
 
 ```text
-jarvisv7/
+arckhe-jarvisv7/
   apps/
     web/                  # conversa, biblioteca, mídia, tarefas, conexões
     server/               # HTTP, eventos, sessêo local e inicializaçêo
