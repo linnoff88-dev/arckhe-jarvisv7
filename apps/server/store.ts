@@ -32,7 +32,7 @@ export class Store {
     const version = this.getMeta("schema");
     if (version && version !== 1)
       throw new Error(
-        "Versêo de banco incompatível. Restaure o backup com a versêo correspondente.",
+        "Versão de banco incompatível. Restaure o backup com a versão correspondente.",
       );
     this.setMeta("schema", 1);
     this.db
@@ -91,7 +91,7 @@ export class Store {
     noteId?: string,
   ): Note {
     const existing = noteId ? this.note(noteId) : undefined;
-    if (noteId && !existing) throw new Error("Nota nêo encontrada.");
+    if (noteId && !existing) throw new Error("Nota não encontrada.");
     const n: Note = {
       id: noteId ?? id(),
       title,

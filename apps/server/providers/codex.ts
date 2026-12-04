@@ -42,7 +42,7 @@ export class CodexBridge {
           clearTimeout(p.timer);
           p.reject(
             new Error(
-              "Codex indisponível. Verifique a instalaçêo e a autenticaçêo.",
+              "Codex indisponível. Verifique a instalação e a autenticação.",
             ),
           );
         }
@@ -64,7 +64,7 @@ export class CodexBridge {
             msg.error
               ? p.reject(
                   new Error(
-                    "Codex rejeitou a solicitaçêo. Verifique versêo e sessêo.",
+                    "Codex rejeitou a solicitação. Verifique versão e sessão.",
                   ),
                 )
               : p.resolve(msg.result);
@@ -74,7 +74,7 @@ export class CodexBridge {
                 id: msg.id,
                 error: {
                   code: -32601,
-                  message: "Operaçêo nêo habilitada neste cliente.",
+                  message: "Operação não habilitada neste cliente.",
                 },
               }) + "\n",
             );
@@ -103,7 +103,7 @@ export class CodexBridge {
       const id = ++this.seq;
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        reject(new Error("Codex nêo respondeu a tempo."));
+        reject(new Error("Codex não respondeu a tempo."));
       }, 20000);
       this.pending.set(id, { resolve, reject, timer });
       this.process!.stdin.write(JSON.stringify({ id, method, params }) + "\n");
@@ -134,7 +134,7 @@ export class CodexBridge {
   async login() {
     const r = await this.call("account/login/start", { type: "chatgpt" });
     if (!r.authUrl)
-      throw new Error("O Codex nêo retornou o endereço de login.");
+      throw new Error("O Codex não retornou o endereço de login.");
     const u = new URL(r.authUrl);
     if (
       !["auth.openai.com", "chatgpt.com", "auth0.openai.com"].includes(
@@ -142,7 +142,7 @@ export class CodexBridge {
       ) ||
       u.protocol !== "https:"
     )
-      throw new Error("Endereço de login nêo reconhecido.");
+      throw new Error("Endereço de login não reconhecido.");
     return { url: r.authUrl, loginId: r.loginId };
   }
   close() {
@@ -211,11 +211,11 @@ export async function codexAnswer(options: {
         }
         if (e.type === "turn.failed" || e.type === "error")
           failure =
-            "Codex nêo concluiu o turno. Verifique o modelo e o limite da conta.";
+            "Codex não concluiu o turno. Verifique o modelo e o limite da conta.";
       } catch {}
     },
   });
   if (failure || !result)
-    throw new Error(failure || "Codex nêo retornou texto.");
+    throw new Error(failure || "Codex não retornou texto.");
   return result;
 }

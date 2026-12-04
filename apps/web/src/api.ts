@@ -13,7 +13,7 @@ export async function api<T = any>(
     },
   });
   const data = await r.json();
-  if (!r.ok) throw new Error(data.error ?? "Nêo foi possível concluir.");
+  if (!r.ok) throw new Error(data.error ?? "Não foi possível concluir.");
   return data;
 }
 export const post = (path: string, body: any = {}) =>

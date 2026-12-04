@@ -17,7 +17,7 @@ async function setup() {
   return ctx;
 }
 const headers = { host: "127.0.0.1:4700", "x-jarvis-request": "1" };
-it("bloqueia host, origem e mutaçêo sem header", async () => {
+it("bloqueia host, origem e mutação sem header", async () => {
   const { app } = await setup();
   expect(
     (await app.inject({ url: "/api/settings", headers: { host: "evil.test" } }))
@@ -75,7 +75,7 @@ it("conversa local recupera memória e referências sem inferência simulada", a
   const messages = (
     await app.inject({ url: `/api/conversations/${c.id}/messages`, headers })
   ).json();
-  expect(messages[1].content).toContain("sem interpretaçêo por IA");
+  expect(messages[1].content).toContain("sem interpretação por IA");
   expect(messages[1].sources[0].title).toBe("Curso");
 });
 it("salva por comando e exporta notas sem credenciais", async () => {
@@ -99,7 +99,7 @@ it("salva por comando e exporta notas sem credenciais", async () => {
   expect(exported.notes[0].content).toContain("outubro");
   expect(exported).not.toHaveProperty("secrets");
 });
-it("rejeita importaçêo inválida e preserva dados existentes", async () => {
+it("rejeita importação inválida e preserva dados existentes", async () => {
   const { app, store } = await setup();
   store.putNote("Real", "Dado real");
   expect(
@@ -114,7 +114,7 @@ it("rejeita importaçêo inválida e preserva dados existentes", async () => {
   ).toBe(400);
   expect(store.notes()).toHaveLength(1);
 });
-it("aplica limite e idempotência à geraçêo", async () => {
+it("aplica limite e idempotência à geração", async () => {
   const { app, secrets, store } = await setup();
   store.saveSettings({ mediaEnabled: true, mediaMaxJobs: 1 });
   secrets.set("kie", "credencial-teste");
@@ -157,7 +157,7 @@ it("persiste o Reflex e impede captura de voz parcial", async () => {
     url: `/api/conversations/${c.id}/turns`,
     headers,
     payload: {
-      message: "Lembre que isto nêo terminou",
+      message: "Lembre que isto não terminou",
       channel: "voice",
       final: false,
       addressed: true,

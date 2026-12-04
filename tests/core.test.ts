@@ -22,16 +22,16 @@ function setup() {
   return s;
 }
 describe("Conhecimento e memória", () => {
-  it("encontra palavras no corpo, revisa índice e remove sem citaçêo obsoleta", () => {
+  it("encontra palavras no corpo, revisa índice e remove sem citação obsoleta", () => {
     const s = setup();
     const n = s.putNote(
-      "Decisêo",
-      "O curso começa com fotografia e iluminaçêo.",
+      "Decisão",
+      "O curso começa com fotografia e iluminação.",
       "memory",
     );
-    expect(s.search("iluminaçêo")[0].id).toBe(n.id);
-    s.putNote("Decisêo", "Agora começa com pintura.", "memory", "", n.id);
-    expect(s.search("iluminaçêo")).toHaveLength(0);
+    expect(s.search("iluminação")[0].id).toBe(n.id);
+    s.putNote("Decisão", "Agora começa com pintura.", "memory", "", n.id);
+    expect(s.search("iluminação")).toHaveLength(0);
     expect(s.search("pintura")[0].id).toBe(n.id);
     s.deleteNote(n.id);
     expect(s.search("pintura")).toHaveLength(0);
@@ -41,7 +41,7 @@ describe("Conhecimento e memória", () => {
     s.putNote("Teste", "Teste de busca");
     expect(() => s.search('" OR * NEAR() <script>')).not.toThrow();
   });
-  it("preserva IDs e memórias em outro processo de conexêo ao banco", () => {
+  it("preserva IDs e memórias em outro processo de conexão ao banco", () => {
     const s = setup();
     const n = s.putNote("Lançamento", "Data decidida: outubro.", "memory");
     const another = new Store(s.dir);
@@ -49,7 +49,7 @@ describe("Conhecimento e memória", () => {
     another.close();
   });
 });
-it("segredos nêo entram no export e podem ser removidos", () => {
+it("segredos não entram no export e podem ser removidos", () => {
   const s = setup(),
     sec = new Secrets(s.dir);
   sec.set("kie", "segredo-de-teste");
@@ -83,13 +83,13 @@ it("bloqueia endereços internos em downloads e detecta mídia real", () => {
   expect(publicAddress("8.8.8.8")).toBe(true);
   expect(() => detectMedia(Buffer.from("<html>erro</html>"))).toThrow();
 });
-it("nêo reenvia submissêo de mídia incerta após reinício", async () => {
+it("não reenvia submissão de mídia incerta após reinício", async () => {
   const s = setup(),
     sec = new Secrets(s.dir);
   let requests = 0;
   const worker = new MediaWorker(s, sec, (async () => {
     requests++;
-    throw new Error("nêo deve chamar");
+    throw new Error("não deve chamar");
   }) as any);
   const r = s.createRun("image", "kie", "grok-imagine/text-to-image", {
     prompt: "Teste",
@@ -139,7 +139,7 @@ it("retoma resultado remoto e baixa apenas uma vez", async () => {
   expect(downloads).toBe(1);
 });
 
-it("rejeita endereços IP literais privados antes de abrir uma conexêo", async () => {
+it("rejeita endereços IP literais privados antes de abrir uma conexão", async () => {
   const { download } = await import("../apps/server/services/media.js");
   await expect(download("https://127.0.0.1/test")).rejects.toThrow("Destino");
   await expect(download("https://[::1]/test")).rejects.toThrow("Destino");

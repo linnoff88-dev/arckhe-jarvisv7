@@ -10,7 +10,7 @@ try {
   );
 } catch (error) {
   console.error(
-    "Nêo foi possível iniciar. Verifique a porta e a pasta de dados.",
+    "Não foi possível iniciar. Verifique a porta e a pasta de dados.",
   );
   process.exitCode = 1;
   await app.close();

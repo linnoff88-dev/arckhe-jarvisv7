@@ -64,7 +64,7 @@ export const defaults: Settings = {
   model: "",
   effort: "medium",
   persona:
-    "Responda em português, com clareza e concisêo. Humor discreto, nunca forçado.",
+    "Responda em português, com clareza e concisão. Humor discreto, nunca forçado.",
   voice: false,
   preset: "knowledge",
   onboarded: false,
