@@ -35,7 +35,7 @@ MY NOTES: [PASTE THE FULL PATH TO YOUR NOTES FOLDER, or delete this line and wri
 
 THE INDEXER: build.py, Python 3, standard library only. Scan every .md file and write viewer/graph-data.js containing const GRAPH = {nodes: [...], links: [...]}. Each node: a label from the filename, its parent folder as a group, roughly a 700-character excerpt. Link two notes when one mentions the other's title or they share [[wikilinks]]. CRITICAL: every node gets a numeric id equal to its index in the nodes array. Later prompts look nodes up by index.
 
-THE VIEWER: viewer/index.html, single page, 3d-force-graph from a CDN pinned to an exact version. No npm, no build step, no framework. CARCKHÉtic: black space, a starfield, nodes glowing and colour-coded by group, slow idle rotation. Clicking a node flies the camera to it, lights its neighbours, and opens a side panel with the excerpt.
+THE VIEWER: viewer/index.html, single page, 3d-force-graph from a CDN pinned to an exact version. No npm, no build step, no framework. Cinematic: black space, a starfield, nodes glowing and colour-coded by group, slow idle rotation. Clicking a node flies the camera to it, lights its neighbours, and opens a side panel with the excerpt.
 
 THE SERVER: server.py, port 4700, bound to 127.0.0.1, serving ONLY the viewer/ folder. Create config.json in the PROJECT ROOT, never inside viewer/, containing {"anthropic_api_key": "PUT-YOUR-KEY-HERE", "model": "claude-opus-5-5"}. Do not ask me for the key and never put it anywhere the browser can reach.
 
