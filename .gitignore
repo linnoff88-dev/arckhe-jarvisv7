@@ -16,3 +16,4 @@ docs/fontes/
 docs/extraidos/
 .impeccable/screenshots/
 .impeccable/detector.json
+.env
