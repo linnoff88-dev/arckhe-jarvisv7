@@ -146,3 +146,11 @@ O README é a entrada de instalação e operação. Os detalhes técnicos estão
 | [Índice de docs](docs/README.md) | Documentos complementares e inventário histórico |
 
 Os PDFs e prompt packs originais foram recebidos para análise local e não acompanham o clone público. Sua ausência não impede instalar, testar ou adaptar o aplicativo.
+
+## Na mesma família (N6)
+
+Outros projetos do núcleo **N6** — Agentes / Agentic OS (Jarvis, INTELECTO, OpenPCBot, segundo cérebro):
+
+- [loop-r-eng-execucao-longa](https://linnoff88-dev.github.io/arckhe-loop-r-eng-execucao-longa/)
+- [agentes-do-zero](https://linnoff88-dev.github.io/arckhe-agentes-do-zero/)
+- [trabalho-chato-agente](https://linnoff88-dev.github.io/arckhe-trabalho-chato-agente/)
